@@ -63,6 +63,18 @@ export const datasetApi = {
         const response = await api.get(`/download/${datasetId}`);
         return response.data;
     },
+
+    // Update image labels
+    updateImageLabels: async (datasetId, imageId, labels) => {
+        const response = await api.put(`/datasets/${datasetId}/images/${imageId}/labels`, labels);
+        return response.data;
+    },
+
+    // Delete dataset
+    deleteDataset: async (datasetId) => {
+        const response = await api.delete(`/datasets/${datasetId}`);
+        return response.data;
+    },
 };
 
 export default api;
